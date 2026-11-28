@@ -1,2 +1,3 @@
 *.txt.gz
 *.txt
+*env/
