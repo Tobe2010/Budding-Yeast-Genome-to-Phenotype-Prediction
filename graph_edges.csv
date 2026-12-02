@@ -1,0 +1,71 @@
+Source,Target,Genetic,Physical,Evidence_Count,Study_Count,Interaction_Types
+YBR087W,YLR115W,1,0,1,1,Positive Genetic
+YBR087W,YLR223C,0,1,1,1,Affinity Capture-MS
+YBR087W,YML061C,1,0,1,1,Phenotypic Enhancement
+YBR087W,YOL004W,1,0,1,1,Positive Genetic
+YER019W,YNL047C,1,0,1,1,Synthetic Rescue
+YER019W,YNR030W,1,0,2,2,Negative Genetic
+YER019W,YOL004W,1,0,1,1,Negative Genetic
+YER019W,YOL081W,1,0,1,1,Positive Genetic
+YJL011C,YJR109C,0,1,1,1,Affinity Capture-MS
+YJR016C,YMR012W,0,1,1,1,Proximity Label-MS
+YJR041C,YLR115W,1,0,1,1,Negative Genetic
+YJR041C,YLR166C,1,0,1,1,Negative Genetic
+YJR041C,YML016C,1,0,1,1,Negative Genetic
+YJR065C,YJR080C,0,1,1,1,Affinity Capture-MS
+YJR065C,YLR329W,1,0,1,1,Negative Genetic
+YJR065C,YLR384C,1,0,1,1,Negative Genetic
+YJR065C,YLR410W,1,0,1,1,Positive Genetic
+YJR065C,YLR429W,0,1,2,2,Affinity Capture-MS; Reconstituted Complex
+YJR065C,YML047C,1,0,1,1,Positive Genetic
+YJR065C,YML111W,1,0,1,1,Negative Genetic
+YJR065C,YMR030W,1,0,1,1,Positive Genetic
+YJR065C,YNL067W,1,0,1,1,Positive Genetic
+YJR065C,YNL085W,1,0,1,1,Positive Genetic
+YJR065C,YOL004W,1,0,1,1,Negative Genetic
+YJR065C,YOR089C,1,0,1,1,Positive Genetic
+YJR126C,YOL081W,1,0,1,1,Negative Genetic
+YJR140C,YML128C,1,0,2,2,Negative Genetic
+YLR095C,YLR384C,1,0,1,1,Negative Genetic
+YLR115W,YLR410W,1,0,1,1,Positive Genetic
+YLR115W,YML111W,1,0,1,1,Negative Genetic
+YLR115W,YML128C,1,0,1,1,Positive Genetic
+YLR115W,YMR012W,1,0,1,1,Negative Genetic
+YLR115W,YNL067W,1,0,1,1,Positive Genetic
+YLR115W,YNL160W,1,0,1,1,Negative Genetic
+YLR134W,YLR429W,1,0,1,1,Negative Genetic
+YLR153C,YLR384C,1,0,1,1,Synthetic Growth Defect
+YLR153C,YML085C,0,1,1,1,Affinity Capture-MS
+YLR153C,YNL067W,1,0,1,1,Negative Genetic
+YLR153C,YNL085W,1,1,2,2,Affinity Capture-MS; Positive Genetic
+YLR153C,YOL004W,1,0,1,1,Synthetic Rescue
+YLR166C,YOL004W,1,0,1,1,Negative Genetic
+YLR223C,YOL004W,0,1,1,1,Affinity Capture-MS
+YLR237W,YOR071C,1,0,2,2,Phenotypic Enhancement; Synthetic Growth Defect
+YLR384C,YML085C,1,0,1,1,Positive Genetic
+YLR384C,YML128C,1,0,2,1,Positive Genetic
+YLR384C,YNL067W,0,1,1,1,Affinity Capture-MS
+YLR384C,YNR012W,1,0,1,1,Negative Genetic
+YLR384C,YOL004W,1,0,8,6,Negative Genetic; Synthetic Growth Defect
+YLR384C,YOR048C,1,0,1,1,Negative Genetic
+YLR384C,YOR089C,1,0,1,1,Negative Genetic
+YLR410W,YML016C,1,0,5,4,Negative Genetic
+YLR410W,YOL004W,1,0,1,1,Positive Genetic
+YLR410W,YOL081W,1,0,4,3,Negative Genetic
+YML016C,YOR089C,1,0,1,1,Negative Genetic
+YML047C,YOL004W,1,0,2,2,Negative Genetic
+YML085C,YNR012W,0,1,1,1,Affinity Capture-MS
+YML085C,YOL004W,1,0,1,1,Negative Genetic
+YML128C,YOL004W,1,0,2,2,Negative Genetic; Synthetic Lethality
+YML128C,YOL081W,1,0,3,3,Negative Genetic
+YML128C,YOR089C,1,0,1,1,Positive Genetic
+YMR012W,YOR048C,0,1,1,1,Affinity Capture-MS
+YMR030W,YOL004W,1,0,1,1,Negative Genetic
+YMR030W,YOL081W,1,0,3,2,Positive Genetic
+YNL047C,YOR048C,1,0,1,1,Negative Genetic
+YNL085W,YOL004W,1,0,1,1,Negative Genetic
+YNL085W,YOR048C,1,0,1,1,Negative Genetic
+YNL106C,YOL004W,1,0,1,1,Negative Genetic
+YNR030W,YOL004W,1,0,1,1,Phenotypic Suppression
+YOL004W,YOL081W,1,0,1,1,Negative Genetic
+YOL004W,YOR089C,1,0,1,1,Negative Genetic
