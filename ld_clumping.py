@@ -4,9 +4,7 @@ import pandas as pd
 import gzip
 from pathlib import Path
 
-# ==========================================
-# 1. Configuration
-# ==========================================
+
 
 DATA = Path(".")
 
@@ -26,9 +24,7 @@ CORRELATION_BATCH_SIZE = 128
 
 MIN_PAIR_SAMPLES = 100
 
-# ==========================================
-# 2. Load GWAS results
-# ==========================================
+
 
 gwas = pd.read_csv(GWAS_FILE)
 
@@ -45,7 +41,6 @@ candidates = gwas.head(MAX_CANDIDATES).copy()
 
 candidates = candidates.reset_index(drop=True)
 
-# Convert snp1, snp2, ... to genotype array indices
 candidates["Genotype_Index"] = (
     candidates["SNP"]
     .str.extract(r"^snp(\d+)$")[0]
@@ -66,9 +61,6 @@ num_candidates = len(candidates)
 print("Total GWAS SNPs:", len(gwas))
 print("Candidate SNPs:", num_candidates)
 
-# ==========================================
-# 3. Select training strains for LD estimation
-# ==========================================
 
 train_ids = np.unique(
     np.load(TRAIN_IDS_FILE)
@@ -92,12 +84,6 @@ sample_ids = set(sample_ids.tolist())
 print("\nTraining strains:", len(train_ids))
 print("Selected LD strains:", len(sample_ids))
 
-# ==========================================
-# 4. Load candidate SNP genotypes
-# ==========================================
-
-# Shape:
-# (number of strains, number of candidate SNPs)
 
 X = np.empty(
     (sample_size, num_candidates),
@@ -148,7 +134,6 @@ for path in files:
                     f"for strain {strain_id}"
                 )
 
-            # Only retain candidate SNPs
             X[processed] = genotype[
                 candidate_indices
             ]
@@ -182,10 +167,6 @@ print(
 
 print("Unmatched sample IDs:", sample_size - processed)
 
-# ==========================================
-# 5. Calculate LD between one lead SNP
-#    and multiple candidate SNPs
-# ==========================================
 
 def calculate_ld(lead_index, other_indices):
 
@@ -211,8 +192,7 @@ def calculate_ld(lead_index, other_indices):
             np.float64
         )
 
-        # Use only strains with valid genotypes
-        # for both SNPs in each comparison
+        
         valid = (
             np.isfinite(lead[:, None])
             & np.isfinite(others)
@@ -270,9 +250,6 @@ def calculate_ld(lead_index, other_indices):
 
     return ld_values
 
-# ==========================================
-# 6. Initialize LD clumping
-# ==========================================
 
 chromosomes = candidates[
     "Chromosome"
@@ -293,19 +270,14 @@ clump_records = []
 
 clump_sizes = {}
 
-# ==========================================
-# 7. Perform LD clumping
-# ==========================================
 
 print("\nStarting LD clumping...")
 
 for i in range(num_candidates):
 
-    # Skip SNPs already removed by a stronger SNP
     if removed[i]:
         continue
 
-    # Current SNP becomes a lead SNP
     lead_indices.append(i)
 
     lead_snp = candidates.iloc[i]["SNP"]
@@ -313,11 +285,7 @@ for i in range(num_candidates):
     chromosome = chromosomes[i]
     position = positions[i]
 
-    # Find weaker SNPs that:
-    # 1. Are on the same chromosome
-    # 2. Are within the specified window
-    # 3. Have not already been removed
-
+   
     nearby_indices = np.flatnonzero(
         (chromosomes == chromosome)
         & (np.abs(positions - position) <= WINDOW_BP)
@@ -330,13 +298,11 @@ for i in range(num_candidates):
     if len(nearby_indices) == 0:
         continue
 
-    # Calculate genotype correlation squared
     ld_values = calculate_ld(
         i,
         nearby_indices
     )
 
-    # Remove highly correlated SNPs
     redundant_mask = ld_values >= LD_THRESHOLD
 
     redundant_indices = nearby_indices[
@@ -379,10 +345,8 @@ for i in range(num_candidates):
             "| Removed SNPs:", removed.sum()
         )
 
-# ==========================================
-# 8. Save retained SNPs
-# ==========================================
 
+#SNPs that matter
 clumped = candidates.iloc[
     lead_indices
 ].copy()
@@ -408,7 +372,6 @@ clumped.to_csv(
     index=False
 )
 
-# Save removed SNPs and their lead SNPs
 
 clump_df = pd.DataFrame(clump_records)
 
@@ -417,9 +380,7 @@ clump_df.to_csv(
     index=False
 )
 
-# ==========================================
-# 9. Print results
-# ==========================================
+
 
 print("\n========== LD CLUMPING RESULTS ==========")
 

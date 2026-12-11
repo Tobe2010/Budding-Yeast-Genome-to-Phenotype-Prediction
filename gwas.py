@@ -4,7 +4,6 @@ from scipy import stats
 from pathlib import Path
 import gzip
 
-# Configuration
 
 DATA = Path(".")
 PHENO = Path("phenoData")
@@ -13,30 +12,22 @@ CHUNK_SIZE = 128
 TRAIN_FRACTION = 0.8
 VAL_FRACTION = 0.1
 
-# Load SNP information
-
-# Load SNP information
 
 snps = pd.read_csv(
     PHENO / "SNP_list.txt",
     sep="\t"
 )
 
-# Remove chromosome END markers
 snps = snps[snps["SNP"] != "END"].copy()
 
-# Reset DataFrame row indices
 snps = snps.reset_index(drop=True)
 
-# Preserve original metadata index
 snps = snps.rename(columns={"Index": "Original_Index"})
 
 NUM_SNPS = len(snps)
 
-# Create indices corresponding to genotype columns
 snps["Index"] = np.arange(NUM_SNPS)
 
-# Verify SNP ordering
 assert np.array_equal(
     snps["SNP"].str.extract(r"^snp(\d+)$")[0].astype(int).to_numpy(),
     np.arange(1, NUM_SNPS + 1)
@@ -46,9 +37,6 @@ assert NUM_SNPS == 41594
 
 print("Number of SNPs:", NUM_SNPS)
 
-# Load phenotype data
-
-# Load phenotype data
 
 phenotype = pd.read_csv(
     PHENO / "pheno_data_30C.txt.gz",
@@ -65,7 +53,6 @@ phenotype = phenotype[
 
 print("Valid phenotypes:", len(phenotype))
 
-# Split dataset
 
 ids = phenotype["Number"].to_numpy().copy()
 
@@ -92,7 +79,6 @@ fitness = dict(zip(
     phenotype["Fitness"]
 ))
 
-# Initialize sufficient statistics
 
 sx = np.zeros(NUM_SNPS)
 sy = np.zeros(NUM_SNPS)
@@ -101,7 +87,6 @@ syy = np.zeros(NUM_SNPS)
 sxy = np.zeros(NUM_SNPS)
 n = np.zeros(NUM_SNPS)
 
-# Process genotype batch
 
 def process_batch(rows, labels):
 
@@ -121,7 +106,6 @@ def process_batch(rows, labels):
 
     n[:] += valid.sum(axis=0)
 
-# Locate genotype files
 
 files = sorted(DATA.glob("geno_data_*.txt.gz"))
 
@@ -133,7 +117,6 @@ if not files:
 processed = 0
 seen = set()
 
-# Read genotype files
 
 for path in files:
 
@@ -195,7 +178,6 @@ print("Unmatched training IDs:", len(train_ids - seen))
 if processed < 3:
     raise ValueError("Insufficient matched strains")
 
-# Calculate regression statistics
 
 cov = n * sxy - sx * sy
 
@@ -229,7 +211,6 @@ beta[~valid_snps] = np.nan
 r_squared[~valid_snps] = np.nan
 p[~valid_snps] = np.nan
 
-# Attach SNP metadata
 
 results = snps.copy()
 
@@ -238,7 +219,6 @@ results["R_squared"] = r_squared
 results["P_value"] = p
 results["Sample_count"] = n
 
-# Multiple testing correction
 
 threshold = 0.05 / NUM_SNPS
 
@@ -252,7 +232,6 @@ results["Neg_log10_p"] = -np.log10(
     )
 )
 
-# Sort and save
 
 results = results.sort_values(
     ["P_value", "R_squared"],
