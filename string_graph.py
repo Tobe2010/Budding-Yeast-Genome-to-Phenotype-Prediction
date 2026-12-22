@@ -4,9 +4,6 @@ import networkx as nx
 import matplotlib.pyplot as plt
 import time
 
-# ==========================================
-# 1. LOAD YOUR 58 GENES
-# ==========================================
 
 genes = pd.read_csv("ld_ranked_genes.csv")
 
@@ -22,14 +19,11 @@ gene_list = (
 
 print("Selected genes:", len(gene_list))
 
-# ==========================================
-# 2. STRING API CONFIGURATION
-# ==========================================
 
 API_URL = "https://version-12-5.string-db.org/api"
 
-SPECIES = 4932       # Saccharomyces cerevisiae
-REQUIRED_SCORE = 400 # Medium confidence
+SPECIES = 4932       
+REQUIRED_SCORE = 400 
 
 
 def string_request(method, params):
@@ -44,9 +38,6 @@ def string_request(method, params):
     return response.json()
 
 
-# ==========================================
-# 3. MAP GENE IDS TO STRING IDS
-# ==========================================
 
 mapping = string_request(
     "get_string_ids",
@@ -59,7 +50,6 @@ mapping = string_request(
     }
 )
 
-# Convert STRING identifiers back to gene IDs
 string_to_gene = {}
 
 for record in mapping:
@@ -85,9 +75,7 @@ if len(mapped_genes) < 2:
 
 time.sleep(1)
 
-# ==========================================
-# 4. RETRIEVE STRING INTERACTIONS
-# ==========================================
+
 
 interactions = string_request(
     "network",
@@ -101,13 +89,9 @@ interactions = string_request(
     }
 )
 
-# ==========================================
-# 5. CONSTRUCT NETWORKX GRAPH
-# ==========================================
 
 G = nx.Graph()
 
-# Preserve all 58 genes, including isolated genes
 G.add_nodes_from(gene_list)
 
 for interaction in interactions:
@@ -139,9 +123,7 @@ for interaction in interactions:
         Textmining=float(interaction["tscore"])
     )
 
-# ==========================================
-# 6. EXPORT EDGE LIST
-# ==========================================
+
 
 edge_list = []
 
@@ -166,9 +148,6 @@ edges = pd.DataFrame(edge_list, columns=columns)
 
 edges.to_csv("string_graph_edges.csv", index=False)
 
-# ==========================================
-# 7. GRAPH STATISTICS
-# ==========================================
 
 print("\n--- STRING GRAPH STATISTICS ---")
 
@@ -190,9 +169,6 @@ print("Component sizes:", sorted(
 
 print("Isolated genes:", list(nx.isolates(G)))
 
-# ==========================================
-# 8. VISUALIZE GRAPH
-# ==========================================
 
 plt.figure(figsize=(18, 14))
 
