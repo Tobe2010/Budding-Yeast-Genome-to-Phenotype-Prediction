@@ -6,6 +6,7 @@ from pathlib import Path
 from tqdm import tqdm
 
 CHUNK_SIZE = 128
+TOLERANCE = 1e-6
 
 output_dir = Path("genotype_patterns")
 output_dir.mkdir(exist_ok=True)
@@ -19,12 +20,17 @@ snps.columns = snps.columns.str.strip()
 
 snps = snps[
     snps["SNP"].str.fullmatch(r"snp\d+", na=False)
-].copy()
+].copy().reset_index(drop=True)
 
-assert np.array_equal(
-    snps["Index"].astype(int).to_numpy(),
-    np.arange(1, len(snps) + 1)
-)
+snps["Index"] = snps["Index"].astype(int)
+
+assert snps["Index"].is_unique
+assert snps["Index"].is_monotonic_increasing
+
+snp_to_column = {
+    int(index): position + 1
+    for position, index in enumerate(snps["Index"])
+}
 
 gene_snps = pd.read_csv("gene_window_snps.csv")
 gene_order = pd.read_csv("embedding_gene_order.csv")
@@ -33,15 +39,48 @@ gene_windows = pd.read_csv("gene_windows.csv")
 NUM_GENES = len(gene_order)
 
 assert NUM_GENES == 58
+assert gene_order["Gene_ID"].is_unique
 
 assert (
     gene_windows["Gene_ID"].tolist()
     == gene_order["Gene_ID"].tolist()
 )
 
-selected_indices = sorted(
-    gene_snps["Index"].astype(int).unique()
+assert np.array_equal(
+    gene_windows["Gene_Index"].to_numpy(),
+    np.arange(NUM_GENES)
 )
+
+gene_snps["Index"] = gene_snps["Index"].astype(int)
+
+assert gene_snps["Gene_Index"].isin(
+    range(NUM_GENES)
+).all()
+
+assert gene_snps["Gene_ID"].eq(
+    gene_snps["Gene_Index"].map(gene_order["Gene_ID"])
+).all()
+
+assert not gene_snps.duplicated(
+    ["Gene_Index", "Index"]
+).any()
+
+assert gene_snps["SNP"].eq(
+    gene_snps["Index"].map(
+        snps.set_index("Index")["SNP"]
+    )
+).all()
+
+selected_indices = sorted(
+    gene_snps["Index"].unique()
+)
+
+assert selected_indices, "No SNPs found in gene windows"
+
+selected_columns = [
+    snp_to_column[index]
+    for index in selected_indices
+]
 
 column_map = {
     index: i
@@ -64,6 +103,7 @@ for g in range(NUM_GENES):
     gene_columns.append(columns)
 
 print("Number of genes:", NUM_GENES)
+print("SNPs in genotype files:", len(snps))
 print("Relevant unique SNPs:", len(selected_indices))
 
 all_genotypes = []
@@ -73,6 +113,7 @@ all_uncertainty = []
 confident_count = 0
 total_count = 0
 total_uncertainty = 0.0
+corrected_count = 0
 
 for file in files:
 
@@ -81,14 +122,16 @@ for file in files:
 
     assert len(first_row) == len(snps) + 1
 
+    int(first_row[0])
     float(first_row[1])
 
     reader = pd.read_csv(
         file,
         sep=r"\s+",
         header=None,
-        usecols=[0] + selected_indices,
-        chunksize=CHUNK_SIZE
+        usecols=[0] + selected_columns,
+        chunksize=CHUNK_SIZE,
+        dtype={0: np.int64}
     )
 
     for chunk in tqdm(
@@ -100,15 +143,47 @@ for file in files:
         ids = chunk[0].to_numpy()
 
         probabilities = chunk[
-            selected_indices
+            selected_columns
         ].to_numpy(dtype=np.float64)
 
-        assert np.isfinite(probabilities).all()
+        invalid = (
+            ~np.isfinite(probabilities) |
+            (probabilities < -TOLERANCE) |
+            (probabilities > 1 + TOLERANCE)
+        )
 
-        assert (
-            (probabilities >= 0) &
-            (probabilities <= 1)
-        ).all()
+        if invalid.any():
+
+            rows, cols = np.where(invalid)
+
+            print("\nInvalid genotype values detected")
+            print("File:", file.name)
+            print("Invalid count:", invalid.sum())
+
+            for row, col in zip(rows[:10], cols[:10]):
+
+                print(
+                    "Individual:", ids[row],
+                    "SNP Index:", selected_indices[col],
+                    "Probability:", probabilities[row, col]
+                )
+
+            raise ValueError(
+                "Significant invalid genotype probabilities"
+            )
+
+        rounding_errors = (
+            (probabilities < 0) |
+            (probabilities > 1)
+        )
+
+        corrected_count += rounding_errors.sum()
+
+        probabilities = np.clip(
+            probabilities,
+            0.0,
+            1.0
+        )
 
         uncertainty = np.minimum(
             probabilities,
@@ -155,6 +230,8 @@ uncertainty = np.concatenate(
     axis=0
 )
 
+del all_genotypes, all_ids, all_uncertainty
+
 assert len(np.unique(individual_ids)) == len(individual_ids)
 
 NUM_INDIVIDUALS = len(individual_ids)
@@ -170,6 +247,8 @@ np.save(
 )
 
 print("\nIndividuals:", NUM_INDIVIDUALS)
+print("Total genotype values:", total_count)
+print("Corrected rounding errors:", corrected_count)
 
 print(
     "Calls with at least 95% posterior confidence:",
