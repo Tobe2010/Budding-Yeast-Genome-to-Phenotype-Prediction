@@ -1,0 +1,16 @@
+[
+  "BioGRID",
+  "STRING",
+  "Genetic",
+  "Physical",
+  "Evidence_Log",
+  "Study_Log",
+  "STRING_Score",
+  "STRING_Neighborhood",
+  "STRING_Fusion",
+  "STRING_Phylogenetic",
+  "STRING_Coexpression",
+  "STRING_Experimental",
+  "STRING_Database",
+  "STRING_Textmining"
+]

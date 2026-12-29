@@ -1,0 +1,524 @@
+[
+  {
+    "queryIndex": 0,
+    "queryItem": "YNL085W",
+    "stringId": "4932.YNL085W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "MKT1",
+    "annotation": "Protein similar to nucleases that forms a complex with Pbp1p; complex may mediate posttranscriptional regulation of HO; involved in propagation of M2 dsRNA satellite of L-A virus; allelic variation affects mitochondrial genome stability, drug resistance, and more; forms cytoplasmic foci upon DNA replication stress; localization to P-bodies under ethanol stress differs between strains."
+  },
+  {
+    "queryIndex": 1,
+    "queryItem": "YNL067W",
+    "stringId": "4932.YNL067W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "RPL9B",
+    "annotation": "Ribosomal 60S subunit protein L9B; homologous to mammalian ribosomal protein L9 and bacterial L6; RPL9B has a paralog, RPL9A, that arose from a single-locus duplication."
+  },
+  {
+    "queryIndex": 2,
+    "queryItem": "YLR256W",
+    "stringId": "4932.YLR256W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "HAP1",
+    "annotation": "Zinc finger transcription factor; involved in the complex regulation of gene expression in response to levels of heme and oxygen; localizes to the mitochondrion as well as to the nucleus; the S288C sequence differs from other strain backgrounds due to a Ty1 insertion in the carboxy terminus."
+  },
+  {
+    "queryIndex": 3,
+    "queryItem": "YNL106C",
+    "stringId": "4932.YNL106C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "INP52",
+    "annotation": "Phosphatidylinositol 4,5-bisphosphate 5-phosphatase; Polyphosphatidylinositol phosphatase; dephosphorylates a number of phosphatidylinositol phosphates (PtdInsPs, PIPs) to PI; involved in endocytosis; hyperosmotic stress causes translocation to actin patches; synaptojanin-like protein with a Sac1 domain; INP52 has a paralog, INP53, that arose from the whole genome duplication."
+  },
+  {
+    "queryIndex": 4,
+    "queryItem": "YLR278C",
+    "stringId": "4932.YLR278C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "YLR278C",
+    "annotation": "Uncharacterized transcriptional regulatory protein YLR278C; Zinc-cluster protein; GFP-fusion protein localizes to the nucleus; mutant shows moderate growth defect on caffeine; has a prion-domain like fragment that increases frequency of [URE3]; YLR278C is not an essential gene."
+  },
+  {
+    "queryIndex": 5,
+    "queryItem": "YLR237W",
+    "stringId": "4932.YLR237W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "THI7",
+    "annotation": "Plasma membrane transporter responsible for the uptake of thiamine; contributes to uptake of 5-aminoimidazole-4-carboxamide-1-beta-D-ribofuranoside (acadesine); member of the major facilitator superfamily of transporters; mutation of human ortholog causes thiamine-responsive megaloblastic anemia."
+  },
+  {
+    "queryIndex": 6,
+    "queryItem": "YLR166C",
+    "stringId": "4932.YLR166C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "SEC10",
+    "annotation": "Essential 100kDa subunit of the exocyst complex; the exocyst mediates polarized targeting and tethering of post-Golgi secretory vesicles to active sites of exocytosis at the plasma membrane prior to SNARE-mediated fusion; Belongs to the SEC10 family."
+  },
+  {
+    "queryIndex": 7,
+    "queryItem": "YLR410W",
+    "stringId": "4932.YLR410W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "VIP1",
+    "annotation": "Inositol hexakisphosphate and inositol heptakisphosphate kinase; inositol heptakisphosphate (IP7) production is important for phosphate signaling; involved in cortical actin cytoskeleton function, and invasive pseudohyphal growth analogous to S. pombe asp1; inositol hexakisphosphate is also known as IP6; Belongs to the histidine acid phosphatase family. VIP1 subfamily."
+  },
+  {
+    "queryIndex": 8,
+    "queryItem": "YNL047C",
+    "stringId": "4932.YNL047C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "SLM2",
+    "annotation": "Phosphatidylinositol 4,5-bisphosphate-binding protein SLM2; Phosphoinositide PI4,5P(2) binding protein, forms a complex with Slm1p; acts downstream of Mss4p in a pathway regulating actin cytoskeleton organization in response to stress; TORC2 complex substrate and effector; SLM2 has a paralog, SLM1, that arose from the whole genome duplication."
+  },
+  {
+    "queryIndex": 9,
+    "queryItem": "YLR307W",
+    "stringId": "4932.YLR307W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "CDA1",
+    "annotation": "Chitin deacetylase; together with Cda2p involved in the biosynthesis ascospore wall component, chitosan; required for proper rigidity of the ascospore wall."
+  },
+  {
+    "queryIndex": 10,
+    "queryItem": "YNL134C",
+    "stringId": "4932.YNL134C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "YNL134C",
+    "annotation": "Uncharacterized protein YNL134C; NADH-dependent aldehyde reductase, involved in detoxification of furfural; expression is up-regulated in the presence of furfural and 5-hydroxymethylfurfural, which are compounds generated during lignocellulosic biomass pre-treatment; green fluorescent protein (GFP)-fusion protein localizes to both the cytoplasm and nucleus; protein abundance increases in response to DNA replication stress."
+  },
+  {
+    "queryIndex": 11,
+    "queryItem": "YLR153C",
+    "stringId": "4932.YLR153C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "ACS2",
+    "annotation": "Acetyl-coA synthetase isoform; along with Acs1p, acetyl-coA synthetase isoform is the nuclear source of acetyl-coA for histone acetylation; mutants affect global transcription; required for growth on glucose; expressed under anaerobic conditions; Belongs to the ATP-dependent AMP-binding enzyme family."
+  },
+  {
+    "queryIndex": 12,
+    "queryItem": "YJR126C",
+    "stringId": "4932.YJR126C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "VPS70",
+    "annotation": "Protein of unknown function involved in vacuolar protein sorting; SWAT-GFP and mCherry fusion proteins localize to the endoplasmic reticulum; Belongs to the peptidase M28 family. M28B subfamily."
+  },
+  {
+    "queryIndex": 13,
+    "queryItem": "YML111W",
+    "stringId": "4932.YML111W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "BUL2",
+    "annotation": "Ubiquitin ligase-binding protein BUL2; Component of the Rsp5p E3-ubiquitin ligase complex; involved in intracellular amino acid permease sorting, functions in heat shock element mediated gene expression, essential for growth in stress conditions; BUL2 has a paralog, BUL1, that arose from the whole genome duplication; Belongs to the BUL1 family."
+  },
+  {
+    "queryIndex": 14,
+    "queryItem": "YLR187W",
+    "stringId": "4932.YLR187W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "SKG3",
+    "annotation": "Protein of unknown function; green fluorescent protein (GFP)-fusion protein localizes to the cell periphery, cytoplasm, bud, and bud neck; potential Cdc28p substrate; similar to Skg4p; relocalizes from bud neck to cytoplasm upon DNA replication stress; SKG3 has a paralog, CAF120, that arose from the whole genome duplication."
+  },
+  {
+    "queryIndex": 15,
+    "queryItem": "YLR223C",
+    "stringId": "4932.YLR223C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "IFH1",
+    "annotation": "Protein IFH1; Coactivator, regulates transcription of ribosomal protein (RP) genes; recruited to RP gene promoters during optimal growth conditions via Fhl1p; subunit of CURI, a complex that coordinates RP production and pre-rRNA processing; regulated by acetylation and phosphorylation at different growth states via TORC1 signaling; IFH1 has a paralog, CRF1, that arose from the whole genome duplication."
+  },
+  {
+    "queryIndex": 16,
+    "queryItem": "YNL019C",
+    "stringId": "4932.YNL019C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "YNL019C",
+    "annotation": "Uncharacterized membrane protein YNL019C; Putative protein of unknown function; expression induced during heat stress; YNL019C has a paralog, YNL033W, that arose from a segmental duplication."
+  },
+  {
+    "queryIndex": 17,
+    "queryItem": "YLR384C",
+    "stringId": "4932.YLR384C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "IKI3",
+    "annotation": "Subunit of Elongator complex; Elongator is required for modification of wobble nucleosides in tRNA; maintains structural integrity of Elongator; homolog of human IKAP, mutations in which cause familial dysautonomia (FD); Belongs to the ELP1/IKA1 family."
+  },
+  {
+    "queryIndex": 18,
+    "queryItem": "YLR428C",
+    "stringId": "4932.YLR428C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "YLR428C",
+    "annotation": "Putative uncharacterized protein YLR428C; Dubious open reading frame; unlikely to encode a functional protein, based on available experimental and comparative sequence data; partially overlaps the verified ORF CRN1."
+  },
+  {
+    "queryIndex": 19,
+    "queryItem": "YLR429W",
+    "stringId": "4932.YLR429W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "CRN1",
+    "annotation": "Coronin-like protein; Coronin; cortical actin cytoskeletal component that associates with the Arp2p/Arp3p complex to regulate its activity; plays a role in regulation of actin patch assembly."
+  },
+  {
+    "queryIndex": 20,
+    "queryItem": "YLR134W",
+    "stringId": "4932.YLR134W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "PDC5",
+    "annotation": "Minor isoform of pyruvate decarboxylase; key enzyme in alcoholic fermentation, decarboxylates pyruvate to acetaldehyde, regulation is glucose- and ethanol-dependent, repressed by thiamine, involved in amino acid catabolism."
+  },
+  {
+    "queryIndex": 21,
+    "queryItem": "YML085C",
+    "stringId": "4932.YML085C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "TUB1",
+    "annotation": "Tubulin alpha-1 chain; Alpha-tubulin; associates with beta-tubulin (Tub2p) to form tubulin dimer, which polymerizes to form microtubules; relative distribution to nuclear foci increases upon DNA replication stress; TUB1 has a paralog, TUB3, that arose from the whole genome duplication."
+  },
+  {
+    "queryIndex": 22,
+    "queryItem": "YML128C",
+    "stringId": "4932.YML128C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "MSC1",
+    "annotation": "Protein of unknown function; mutant is defective in directing meiotic recombination events to homologous chromatids; the authentic, non-tagged protein is detected in highly purified mitochondria and is phosphorylated."
+  },
+  {
+    "queryIndex": 23,
+    "queryItem": "YNL160W",
+    "stringId": "4932.YNL160W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "YGP1",
+    "annotation": "Protein YGP1; Cell wall-related secretory glycoprotein; induced by nutrient deprivation-associated growth arrest and upon entry into stationary phase; may be involved in adaptation prior to stationary phase entry; YGP1 has a paralog, SPS100, that arose from the whole genome duplication; To yeast sporulation-specific protein SPS100."
+  },
+  {
+    "queryIndex": 24,
+    "queryItem": "YLR329W",
+    "stringId": "4932.YLR329W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "REC102",
+    "annotation": "Protein involved in early stages of meiotic recombination; required for chromosome synapsis; forms a complex with Rec104p and Spo11p necessary during the initiation of recombination."
+  },
+  {
+    "queryIndex": 25,
+    "queryItem": "YJR109C",
+    "stringId": "4932.YJR109C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "CPA2",
+    "annotation": "Carbamoyl-phosphate synthase arginine-specific large chain; Large subunit of carbamoyl phosphate synthetase; carbamoyl phosphate synthetase catalyzes a step in the synthesis of citrulline, an arginine precursor."
+  },
+  {
+    "queryIndex": 26,
+    "queryItem": "YJR140C",
+    "stringId": "4932.YJR140C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "HIR3",
+    "annotation": "Histone transcription regulator 3; Subunit of the HIR complex; a nucleosome assembly complex involved in regulation of histone gene transcription; involved in position-dependent gene silencing and nucleosome reassembly; ortholog of human CABIN1 protein."
+  },
+  {
+    "queryIndex": 27,
+    "queryItem": "YLR366W",
+    "stringId": "4932.YLR366W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "YLR366W",
+    "annotation": "Putative uncharacterized protein YLR366W; Dubious open reading frame; unlikely to encode a functional protein, based on available experimental and comparative sequence data; partially overlaps the dubious ORF YLR364C-A."
+  },
+  {
+    "queryIndex": 28,
+    "queryItem": "YNR012W",
+    "stringId": "4932.YNR012W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "URK1",
+    "annotation": "Uridine/cytidine kinase; component of the pyrimidine ribonucleotide salvage pathway that converts uridine into UMP and cytidine into CMP; involved in the pyrimidine deoxyribonucleotide salvage pathway, converting deoxycytidine into dCMP."
+  },
+  {
+    "queryIndex": 29,
+    "queryItem": "YML061C",
+    "stringId": "4932.YML061C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "PIF1",
+    "annotation": "DNA helicase, potent G-quadruplex DNA binder/unwinder; possesses strand annealing activity; promotes DNA synthesis during break-induced replication; important for crossover recombination; translation from different start sites produces mitochondrial and nuclear forms; nuclear form is a catalytic inhibitor of telomerase; mitochondrial form involved in DNA repair and recombination; mutations affect Zn, Fe homeostasis; regulated by Rad53p-dependent phosphorylation in rho0 cells."
+  },
+  {
+    "queryIndex": 30,
+    "queryItem": "YOR071C",
+    "stringId": "4932.YOR071C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "NRT1",
+    "annotation": "High-affinity nicotinamide riboside transporter; also transports thiamine with low affinity; major transporter for 5-aminoimidazole-4-carboxamide-1-beta-D-ribofuranoside (acadesine) uptake; shares sequence similarity with Thi7p and Thi72p; proposed to be involved in 5-fluorocytosine sensitivity; Belongs to the purine-cytosine permease (2.A.39) family."
+  },
+  {
+    "queryIndex": 31,
+    "queryItem": "YLR115W",
+    "stringId": "4932.YLR115W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "CFT2",
+    "annotation": "Cleavage factor two protein 2; Subunit of the mRNA cleavage and polyadenlylation factor (CPF); required for pre-mRNA cleavage, polyadenylation and poly(A) site recognition, 43% similarity with the mammalian CPSF-100 protein."
+  },
+  {
+    "queryIndex": 32,
+    "queryItem": "YMR030W",
+    "stringId": "4932.YMR030W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "RSF1",
+    "annotation": "Respiration factor 1; Protein required for respiratory growth; localized to both the nucleus and mitochondrion; may interact with transcription factors to mediate the transition to respiratory growth and activate transcription of nuclear and mitochondrial genes."
+  },
+  {
+    "queryIndex": 33,
+    "queryItem": "YNL181W",
+    "stringId": "4932.YNL181W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "PBR1",
+    "annotation": "Uncharacterized oxidoreductase YNL181W; Putative oxidoreductase; required for cell viability; Belongs to the short-chain dehydrogenases/reductases (SDR) family."
+  },
+  {
+    "queryIndex": 34,
+    "queryItem": "YOL081W",
+    "stringId": "4932.YOL081W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "IRA2",
+    "annotation": "Inhibitory regulator protein IRA2; GTPase-activating protein; negatively regulates RAS by converting it from the GTP- to the GDP-bound inactive form, required for reducing cAMP levels under nutrient limiting conditions; IRA2 has a paralog, IRA1, that arose from the whole genome duplication; defects in human homolog NF1 are associated with neurofibromatosis."
+  },
+  {
+    "queryIndex": 35,
+    "queryItem": "YOR048C",
+    "stringId": "4932.YOR048C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "RAT1",
+    "annotation": "5'-3' exoribonuclease 2; Nuclear 5' to 3' single-stranded RNA exonuclease; involved in RNA metabolism, including rRNA and snoRNA processing, as well as poly (A+) dependent and independent mRNA transcription termination; required for cotranscriptional pre-rRNA cleavage; displaces Cdk1p from elongating transcripts, especially as RNAPII reaches the poly(A) site, negatively regulates phosphorylation of the CTD of RNAPII, and inhibits RNAPII transcriptional elongation; Belongs to the 5'-3' exonuclease family. XRN2/RAT1 subfamily."
+  },
+  {
+    "queryIndex": 36,
+    "queryItem": "YJR079W",
+    "stringId": "4932.YJR079W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "YJR079W",
+    "annotation": "Uncharacterized protein YJR079W; Putative protein of unknown function; mutation results in impaired mitochondrial respiration."
+  },
+  {
+    "queryIndex": 37,
+    "queryItem": "YJR080C",
+    "stringId": "4932.YJR080C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "AIM24",
+    "annotation": "Altered inheritance of mitochondria protein 24, mitochondrial; Protein with a role in determining mitochondrial architecture; inner membrane protein that interacts physically and genetically with the MICOS complex and is required for its integrity."
+  },
+  {
+    "queryIndex": 38,
+    "queryItem": "YLR439W",
+    "stringId": "4932.YLR439W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "MRPL4",
+    "annotation": "Mitochondrial ribosomal protein of the large subunit; homolog of prokaryotic L29 ribosomal protein; located at the ribosomal tunnel exit."
+  },
+  {
+    "queryIndex": 39,
+    "queryItem": "YOR089C",
+    "stringId": "4932.YOR089C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "VPS21",
+    "annotation": "Vacuolar protein sorting-associated protein 21; Endosomal Rab family GTPase; required for endocytic transport and sorting of vacuolar hydrolases; required for endosomal localization of the CORVET complex; required with YPT52 for MVB biogenesis and sorting; involved in autophagy and ionic stress tolerance; geranylgeranylation required for membrane association; protein abundance increases in response to DNA replication stress; mammalian Rab5 homolog; VPS21 has a paralog, YPT53, that arose from the whole genome duplication."
+  },
+  {
+    "queryIndex": 40,
+    "queryItem": "YMR012W",
+    "stringId": "4932.YMR012W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "CLU1",
+    "annotation": "Clustered mitochondria protein 1; Subunit of the eukaryotic translation initiation factor 3 (eIF3); component of unknown function; deletion causes defects in mitochondrial organization but not in growth or translation initiation; can rescue cytokinesis and mitochondrial organization defects of the Dictyostelium cluA- mutant; eIF3 is also involved in programmed stop codon readthrough."
+  },
+  {
+    "queryIndex": 41,
+    "queryItem": "YML047C",
+    "stringId": "4932.YML047C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "PRM6",
+    "annotation": "Pheromone-regulated membrane protein 6; Potassium transporter that mediates K+ influx; activates high-affinity Ca2+ influx system (HACS) during mating pheromone response; expression up-regulated in response to alpha factor; regulated by Ste12p during mating; localized to sites of polarized growth; member of a fungal-specific gene family; PRM6 has a paralog, KCH1, that arose from the whole genome duplication; To yeast YJR054w."
+  },
+  {
+    "queryIndex": 42,
+    "queryItem": "YJR065C",
+    "stringId": "4932.YJR065C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "ARP3",
+    "annotation": "Actin-related protein 3; Essential component of the Arp2/3 complex; Arp2/3 is a highly conserved actin nucleation center required for the motility and integrity of actin patches; involved in endocytosis and membrane growth and polarity."
+  },
+  {
+    "queryIndex": 43,
+    "queryItem": "YNL212W",
+    "stringId": "4932.YNL212W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "VID27",
+    "annotation": "Vacuolar import and degradation protein 27; Cytoplasmic protein of unknown function; possibly involved in vacuolar protein degradation; not essential for proteasome-dependent degradation of fructose-1,6-bisphosphatase (FBPase); null mutants exhibit normal growth; contains two PH-like domains."
+  },
+  {
+    "queryIndex": 44,
+    "queryItem": "YOR019W",
+    "stringId": "4932.YOR019W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "YOR019W",
+    "annotation": "Uncharacterized protein YOR019W; Protein of unknown function; may interact with ribosomes, based on co-purification experiments; YOR019W has a paralog, JIP4, that arose from the whole genome duplication."
+  },
+  {
+    "queryIndex": 45,
+    "queryItem": "YER019W",
+    "stringId": "4932.YER019W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "ISC1",
+    "annotation": "Inositol phosphosphingolipid phospholipase C; mitochondrial membrane localized; hydrolyzes complex sphingolipids to produce ceramide; activates genes required for non-fermentable carbon source metabolism during diauxic shift; activated by phosphatidylserine, cardiolipin, and phosphatidylglycerol; mediates Na+ and Li+ halotolerance; ortholog of mammalian neutral sphingomyelinase type 2."
+  },
+  {
+    "queryIndex": 46,
+    "queryItem": "YML016C",
+    "stringId": "4932.YML016C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "PPZ1",
+    "annotation": "Serine/threonine-protein phosphatase PP-Z1; Serine/threonine protein phosphatase Z, isoform of Ppz2p; involved in regulation of potassium transport, which affects osmotic stability, cell cycle progression, and halotolerance; Belongs to the PPP phosphatase family. PP-Z subfamily."
+  },
+  {
+    "queryIndex": 47,
+    "queryItem": "YOL066C",
+    "stringId": "4932.YOL066C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "RIB2",
+    "annotation": "Bifunctional DRAP deaminase tRNA:pseudouridine synthase; the deaminase catalyzes the third step in riboflavin biosynthesis and the synthase catalyzes formation of pseudouridine at position 32 in cytoplasmic tRNAs; RIB2 has a paralog, PUS9, that arose from the whole genome duplication."
+  },
+  {
+    "queryIndex": 48,
+    "queryItem": "YGL197W",
+    "stringId": "4932.YGL197W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "MDS3",
+    "annotation": "Putative component of the TOR regulatory pathway; negative regulator of early meiotic gene expression; required, with Pmd1p, for growth under alkaline conditions; has an N-terminal kelch-like domain; MDS3 has a paralog, PMD1, that arose from the whole genome duplication."
+  },
+  {
+    "queryIndex": 49,
+    "queryItem": "YJR016C",
+    "stringId": "4932.YJR016C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "ILV3",
+    "annotation": "Dihydroxy-acid dehydratase, mitochondrial; Dihydroxyacid dehydratase; catalyzes third step in the common pathway leading to biosynthesis of branched-chain amino acids."
+  },
+  {
+    "queryIndex": 50,
+    "queryItem": "YLR095C",
+    "stringId": "4932.YLR095C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "IOC2",
+    "annotation": "ISWI one complex protein 2; Subunit of the Isw1b complex; exhibits nucleosome-stimulated ATPase activity and acts within coding regions to coordinate transcription elongation with termination and processing; contains a PHD finger motif; other complex members are Isw1p and Ioc4p."
+  },
+  {
+    "queryIndex": 51,
+    "queryItem": "YMR046W-A",
+    "stringId": "4932.YMR046W-A",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "YMR046W-A",
+    "annotation": "Dubious open reading frame; unlikely to encode a functional protein, based on available experimental and comparative sequence data."
+  },
+  {
+    "queryIndex": 52,
+    "queryItem": "YJR041C",
+    "stringId": "4932.YJR041C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "URB2",
+    "annotation": "Protein required for normal metabolism of the rRNA primary transcript; nucleolar protein; proposed to be involved in ribosome biogenesis."
+  },
+  {
+    "queryIndex": 53,
+    "queryItem": "YBR087W",
+    "stringId": "4932.YBR087W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "RFC5",
+    "annotation": "Subunit of heteropentameric Replication factor C (RF-C); RF-C is a DNA binding protein and ATPase that acts as a clamp loader of the proliferating cell nuclear antigen (PCNA) processivity factor for DNA polymerases delta and epsilon."
+  },
+  {
+    "queryIndex": 54,
+    "queryItem": "YOL004W",
+    "stringId": "4932.YOL004W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "SIN3",
+    "annotation": "Transcriptional regulatory protein SIN3; Component of both the Rpd3S and Rpd3L histone deacetylase complexes; involved in transcriptional repression and activation of diverse processes, including mating-type switching and meiosis; involved in the maintenance of chromosomal integrity."
+  },
+  {
+    "queryIndex": 55,
+    "queryItem": "YNR030W",
+    "stringId": "4932.YNR030W",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "ALG12",
+    "annotation": "Alpha-1,6-mannosyltransferase localized to the ER; responsible for addition of alpha-1,6 mannose to dolichol-linked Man7GlcNAc2; acts in the dolichol pathway for N-glycosylation; human homolog ALG12 complements yeast null mutant."
+  },
+  {
+    "queryIndex": 56,
+    "queryItem": "YJL011C",
+    "stringId": "4932.YJL011C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "RPC17",
+    "annotation": "RNA polymerase III subunit C17; physically interacts with C31, C11, and TFIIIB70; may be involved in the recruitment of pol III by the preinitiation complex; protein abundance increases in response to DNA replication stress; relocalizes to the cytosol in response to hypoxia."
+  },
+  {
+    "queryIndex": 57,
+    "queryItem": "YBR117C",
+    "stringId": "4932.YBR117C",
+    "ncbiTaxonId": 4932,
+    "taxonName": "Saccharomyces cerevisiae",
+    "preferredName": "TKL2",
+    "annotation": "Transketolase; catalyzes conversion of xylulose-5-phosphate and ribose-5-phosphate to sedoheptulose-7-phosphate and glyceraldehyde-3-phosphate in the pentose phosphate pathway; needed for synthesis of aromatic amino acids; TKL2 has a paralog, TKL1, that arose from the whole genome duplication."
+  }
+]

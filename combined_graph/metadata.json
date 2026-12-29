@@ -1,0 +1,9 @@
+{
+  "biogrid_file": "BIOGRID-ORGANISM-Saccharomyces_cerevisiae_S288c-5.0.263.tab2.txt",
+  "string_api": "https://version-12-0.string-db.org/api",
+  "string_taxon": 4932,
+  "string_required_score": 400,
+  "string_network_type": "functional",
+  "retrieved_utc": "2026-12-29T11:06:00.193777+00:00",
+  "string_unmapped_genes": []
+}
