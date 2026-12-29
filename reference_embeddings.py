@@ -7,8 +7,8 @@ import pysam
 from pathlib import Path
 from baskerville import seqnn
 from shorkie.models.ensemble import make_input
-from tqdm import tqdm
 
+SEQ_LEN = 16384
 
 MODEL_DIR = (
     Path.home() / "shorkie-paper/data_local/models/shorkie_lm"
@@ -17,13 +17,24 @@ MODEL_DIR = (
 PARAMS_PATH = MODEL_DIR / "params.json"
 WEIGHTS_PATH = MODEL_DIR / "train/model_best.h5"
 
-FASTA_PATH = "yeast.fa"
-GENES_PATH = "ld_ranked_genes.csv"
+windows = pd.read_csv("gene_windows.csv")
 
-SEQ_LEN = 16384
-EMBEDDING_DIM = 384
-NUM_GENES = 58
+windows = windows.sort_values(
+    "Gene_Index"
+).reset_index(drop=True)
 
+assert windows["Gene_ID"].is_unique
+
+assert np.array_equal(
+    windows["Gene_Index"].to_numpy(),
+    np.arange(len(windows))
+)
+
+assert (
+    windows["Window_End"] - windows["Window_Start"]
+).eq(SEQ_LEN).all()
+
+assert not windows.empty
 
 with open(PARAMS_PATH) as f:
     params = json.load(f)
@@ -41,9 +52,6 @@ model.restore(
 keras_model = model.model
 keras_model.trainable = False
 
-print("Shorkie LM loaded successfully")
-
-
 encoder = tf.keras.Model(
     inputs=keras_model.input,
     outputs=keras_model.get_layer(
@@ -53,170 +61,101 @@ encoder = tf.keras.Model(
 
 encoder.trainable = False
 
+print("Shorkie LM loaded successfully")
 print("Encoder output shape:", encoder.output_shape)
+print("Available GPUs:", tf.config.list_physical_devices("GPU"))
+print("Number of genes:", len(windows))
 
-print(
-    "Available GPUs:",
-    tf.config.list_physical_devices("GPU")
-)
+embeddings = []
 
+with pysam.FastaFile("yeast.fa") as fasta:
 
-fasta = pysam.FastaFile(FASTA_PATH)
+    for _, gene in windows.iterrows():
 
-genes = pd.read_csv(GENES_PATH)
+        chrom = gene["Chrom"]
 
-chromosome_map = {
-    i: accession
-    for i, accession in enumerate(
-        fasta.references[:16],
-        start=1
-    )
-}
+        window_start = int(gene["Window_Start"])
+        window_end = int(gene["Window_End"])
 
-assert len(genes) == NUM_GENES
-assert genes["Gene_ID"].is_unique
+        gene_start = int(gene["Gene_Start"]) - 1
+        gene_end = int(gene["Gene_End"])
 
-print("Number of genes:", len(genes))
+        if not (
+            0 <= window_start <= gene_start < gene_end
+            <= window_end <= fasta.get_reference_length(chrom)
+        ):
+            raise ValueError(
+                f"Invalid gene window: {gene['Gene_ID']}"
+            )
 
-
-def get_gene_window(gene):
-
-    chrom = chromosome_map[int(gene["Chromosome"])]
-
-    gene_start = int(gene["Gene_Start"]) - 1
-    gene_end = int(gene["Gene_End"])
-
-    center = (gene_start + gene_end) // 2
-
-    chrom_length = fasta.get_reference_length(chrom)
-
-    window_start = max(
-        0,
-        min(
-            center - SEQ_LEN // 2,
-            chrom_length - SEQ_LEN
-        )
-    )
-
-    window_end = window_start + SEQ_LEN
-
-    if not (0 <= gene_start < gene_end <= chrom_length):
-        raise ValueError(
-            f"Invalid coordinates for {gene['Gene_ID']}"
+        x = make_input(
+            fasta,
+            chrom,
+            window_start,
+            window_end,
+            seq_len=SEQ_LEN
         )
 
-    if gene_start < window_start or gene_end > window_end:
-        raise ValueError(
-            f"Gene {gene['Gene_ID']} does not fit "
-            "inside the sequence window"
+        embedding = encoder(
+            x.numpy()[None, ...],
+            training=False
+        ).numpy()[0]
+
+        if embedding.shape != (128, 384):
+            raise ValueError(
+                f"Unexpected encoder shape: {embedding.shape}"
+            )
+
+        bin_size = SEQ_LEN / embedding.shape[0]
+
+        first_bin = int(
+            np.floor(
+                (gene_start - window_start) / bin_size
+            )
         )
 
-    return (
-        chrom,
-        gene_start,
-        gene_end,
-        window_start,
-        window_end
-    )
-
-
-def embed_gene(gene):
-
-    (
-        chrom,
-        gene_start,
-        gene_end,
-        window_start,
-        window_end
-    ) = get_gene_window(gene)
-
-    x = make_input(
-        fasta,
-        chrom,
-        window_start,
-        window_end,
-        seq_len=SEQ_LEN
-    )
-
-    embedding = encoder(
-        x.numpy()[None, ...],
-        training=False
-    ).numpy()[0]
-
-    bin_size = SEQ_LEN / embedding.shape[0]
-
-    first_bin = int(
-        np.floor(
-            (gene_start - window_start) / bin_size
-        )
-    )
-
-    last_bin = int(
-        np.ceil(
-            (gene_end - window_start) / bin_size
-        )
-    )
-
-    first_bin = max(0, first_bin)
-    last_bin = min(embedding.shape[0], last_bin)
-
-    if last_bin <= first_bin:
-        raise ValueError(
-            f"No valid embedding bins for {gene['Gene_ID']}"
+        last_bin = int(
+            np.ceil(
+                (gene_end - window_start) / bin_size
+            )
         )
 
-    gene_embedding = embedding[
-        first_bin:last_bin
-    ].mean(axis=0)
+        assert 0 <= first_bin < last_bin <= embedding.shape[0]
 
-    assert gene_embedding.shape == (EMBEDDING_DIM,)
-    assert np.isfinite(gene_embedding).all()
+        gene_embedding = embedding[
+            first_bin:last_bin
+        ].mean(axis=0).astype(np.float32)
 
-    return gene_embedding
+        if not np.isfinite(gene_embedding).all():
+            raise ValueError(
+                f"Invalid embedding: {gene['Gene_ID']}"
+            )
 
+        embeddings.append(gene_embedding)
 
-reference_embeddings = []
+        print(
+            f"{int(gene['Gene_Index']) + 1}/{len(windows)}",
+            "|", gene["Gene_Name"],
+            "| Bins:", last_bin - first_bin,
+            "| Embedding:", gene_embedding.shape
+        )
 
-for _, gene in tqdm(
-    genes.iterrows(),
-    total=len(genes),
-    desc="Embedding reference genes"
-):
+embeddings = np.stack(embeddings)
 
-    embedding = embed_gene(gene)
+assert embeddings.shape == (len(windows), 384)
 
-    reference_embeddings.append(embedding)
+gene_order = windows[
+    ["Gene_Index", "Gene_ID", "Gene_Name"]
+].copy()
 
+np.save("reference_embeddings.npy", embeddings)
 
-reference_embeddings = np.stack(
-    reference_embeddings,
-    axis=0
-).astype(np.float32)
-
-
-assert reference_embeddings.shape == (
-    NUM_GENES,
-    EMBEDDING_DIM
-)
-
-assert np.isfinite(reference_embeddings).all()
-
-print("\nReference embeddings completed")
-print("Embedding shape:", reference_embeddings.shape)
-print("Data type:", reference_embeddings.dtype)
-
-
-np.save(
-    "reference_embeddings.npy",
-    reference_embeddings
-)
-
-genes[["Gene_ID", "Gene_Name"]].to_csv(
+gene_order.to_csv(
     "embedding_gene_order.csv",
     index=False
 )
 
-print("\nSaved reference_embeddings.npy")
-print("Saved embedding_gene_order.csv")
-
-fasta.close()
+print("\n========== REFERENCE EMBEDDINGS ==========")
+print("Final shape:", embeddings.shape)
+print("Embeddings saved to reference_embeddings.npy")
+print("Gene order saved to embedding_gene_order.csv")

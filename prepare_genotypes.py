@@ -6,10 +6,14 @@ from pathlib import Path
 from tqdm import tqdm
 
 CHUNK_SIZE = 128
-TOLERANCE = 1e-6
+ROUNDING_TOLERANCE = 1e-6
 
 output_dir = Path("genotype_patterns")
-output_dir.mkdir(exist_ok=True)
+
+if output_dir.exists() and any(output_dir.iterdir()):
+    raise FileExistsError(
+        "Rename genotype_patterns before regenerating it."
+    )
 
 files = sorted(Path(".").glob("geno_data_*.txt.gz"))
 
@@ -24,8 +28,10 @@ snps = snps[
 
 snps["Index"] = snps["Index"].astype(int)
 
+assert len(snps) == 41594
 assert snps["Index"].is_unique
 assert snps["Index"].is_monotonic_increasing
+assert snps["SNP"].is_unique
 
 snp_to_column = {
     int(index): position + 1
@@ -38,20 +44,24 @@ gene_windows = pd.read_csv("gene_windows.csv")
 
 NUM_GENES = len(gene_order)
 
-assert NUM_GENES == 58
+assert NUM_GENES > 0
 assert gene_order["Gene_ID"].is_unique
 
-assert (
-    gene_windows["Gene_ID"].tolist()
-    == gene_order["Gene_ID"].tolist()
-)
+order_columns = ["Gene_Index", "Gene_ID", "Gene_Name"]
+
+assert gene_windows[order_columns].equals(
+    gene_order[order_columns]
+), "Gene window and embedding order disagree"
 
 assert np.array_equal(
-    gene_windows["Gene_Index"].to_numpy(),
+    gene_order["Gene_Index"].to_numpy(),
     np.arange(NUM_GENES)
 )
 
 gene_snps["Index"] = gene_snps["Index"].astype(int)
+
+assert gene_snps["Coordinate_Status"].eq("Mapped").all()
+assert gene_snps["Corrected_Position"].notna().all()
 
 assert gene_snps["Gene_Index"].isin(
     range(NUM_GENES)
@@ -66,16 +76,16 @@ assert not gene_snps.duplicated(
 ).any()
 
 assert gene_snps["SNP"].eq(
-    gene_snps["Index"].map(
-        snps.set_index("Index")["SNP"]
-    )
-).all()
+    gene_snps["Index"].map(snps.set_index("Index")["SNP"])
+).all(), "SNP identifiers and original indices disagree"
 
-selected_indices = sorted(
-    gene_snps["Index"].unique()
-)
+gene_snps = gene_snps.sort_values(
+    ["Gene_Index", "Index"]
+).reset_index(drop=True)
 
-assert selected_indices, "No SNPs found in gene windows"
+selected_indices = sorted(gene_snps["Index"].unique())
+
+assert selected_indices, "No mapped SNPs found"
 
 selected_columns = [
     snp_to_column[index]
@@ -93,14 +103,18 @@ for g in range(NUM_GENES):
 
     window = gene_snps[
         gene_snps["Gene_Index"] == g
-    ].sort_values("Index")
+    ]
 
-    columns = [
+    cols = [
         column_map[int(index)]
         for index in window["Index"]
     ]
 
-    gene_columns.append(columns)
+    assert len(cols) == int(
+        gene_windows.iloc[g]["SNP_Count"]
+    )
+
+    gene_columns.append(cols)
 
 print("Number of genes:", NUM_GENES)
 print("SNPs in genotype files:", len(snps))
@@ -120,7 +134,10 @@ for file in files:
     with gzip.open(file, "rt") as f:
         first_row = f.readline().split()
 
-    assert len(first_row) == len(snps) + 1
+    assert len(first_row) == len(snps) + 1, (
+        f"{file}: expected {len(snps) + 1} columns, "
+        f"got {len(first_row)}"
+    )
 
     int(first_row[0])
     float(first_row[1])
@@ -140,49 +157,39 @@ for file in files:
         unit="chunk"
     ):
 
-        ids = chunk[0].to_numpy()
+        ids = chunk[0].to_numpy(dtype=np.int64)
 
         probabilities = chunk[
             selected_columns
-        ].to_numpy(dtype=np.float64)
+        ].to_numpy(dtype=np.float64, copy=True)
+
+        if not np.isfinite(probabilities).all():
+            raise ValueError(
+                f"Non-finite probabilities in {file}"
+            )
 
         invalid = (
-            ~np.isfinite(probabilities) |
-            (probabilities < -TOLERANCE) |
-            (probabilities > 1 + TOLERANCE)
+            (probabilities < -ROUNDING_TOLERANCE) |
+            (probabilities > 1 + ROUNDING_TOLERANCE)
         )
 
         if invalid.any():
-
-            rows, cols = np.where(invalid)
-
-            print("\nInvalid genotype values detected")
-            print("File:", file.name)
-            print("Invalid count:", invalid.sum())
-
-            for row, col in zip(rows[:10], cols[:10]):
-
-                print(
-                    "Individual:", ids[row],
-                    "SNP Index:", selected_indices[col],
-                    "Probability:", probabilities[row, col]
-                )
-
             raise ValueError(
-                "Significant invalid genotype probabilities"
+                f"{file}: probabilities outside valid tolerance. "
+                f"Min={probabilities.min()}, "
+                f"Max={probabilities.max()}"
             )
 
-        rounding_errors = (
+        corrected_count += np.count_nonzero(
             (probabilities < 0) |
             (probabilities > 1)
         )
 
-        corrected_count += rounding_errors.sum()
-
-        probabilities = np.clip(
+        np.clip(
             probabilities,
-            0.0,
-            1.0
+            0,
+            1,
+            out=probabilities
         )
 
         uncertainty = np.minimum(
@@ -190,7 +197,7 @@ for file in files:
             1 - probabilities
         )
 
-        confident_count += np.sum(
+        confident_count += np.count_nonzero(
             uncertainty <= 0.05
         )
 
@@ -205,7 +212,6 @@ for file in files:
         for g, cols in enumerate(gene_columns):
 
             if cols:
-
                 gene_uncertainty[:, g] = (
                     uncertainty[:, cols].mean(axis=1)
                 )
@@ -217,6 +223,8 @@ for file in files:
         all_ids.append(ids)
         all_genotypes.append(calls)
         all_uncertainty.append(gene_uncertainty)
+
+assert total_count > 0
 
 genotypes = np.concatenate(
     all_genotypes,
@@ -236,14 +244,14 @@ assert len(np.unique(individual_ids)) == len(individual_ids)
 
 NUM_INDIVIDUALS = len(individual_ids)
 
-np.save(
-    output_dir / "individual_ids.npy",
-    individual_ids
+assert genotypes.shape == (
+    NUM_INDIVIDUALS,
+    len(selected_indices)
 )
 
-np.save(
-    output_dir / "gene_uncertainty.npy",
-    uncertainty
+assert uncertainty.shape == (
+    NUM_INDIVIDUALS,
+    NUM_GENES
 )
 
 print("\nIndividuals:", NUM_INDIVIDUALS)
@@ -258,6 +266,18 @@ print(
 print(
     "Mean genotype uncertainty:",
     f"{total_uncertainty / total_count:.6f}"
+)
+
+output_dir.mkdir(exist_ok=True)
+
+np.save(
+    output_dir / "individual_ids.npy",
+    individual_ids
+)
+
+np.save(
+    output_dir / "gene_uncertainty.npy",
+    uncertainty
 )
 
 lookup = np.zeros(
@@ -300,6 +320,7 @@ for g, cols in enumerate(gene_columns):
     total_unique += len(patterns)
 
     statistics.append({
+        "Gene_Index": g,
         "Gene_ID": gene_order.iloc[g]["Gene_ID"],
         "Gene_Name": gene_order.iloc[g]["Gene_Name"],
         "SNP_Count": len(cols),
@@ -319,6 +340,11 @@ np.save(
 
 gene_order.to_csv(
     output_dir / "gene_order.csv",
+    index=False
+)
+
+gene_snps.to_csv(
+    output_dir / "snp_order.csv",
     index=False
 )
 

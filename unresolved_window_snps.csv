@@ -1,0 +1,2 @@
+Index,SNP,Chromosome,Position (bp),BY allele,RM allele,Corrected_Position,Coordinate_Offset,Local_Match_Rate,Coordinate_Status,Mapping_Method,Gene_Index,Gene_ID,Gene_Name
+3013,snp3013,2,469664,T,C,,,0.9032258064516128,Unresolved,Unresolved,57,YBR117C,TKL2
