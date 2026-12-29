@@ -7,12 +7,47 @@ import torch
 from pathlib import Path
 from torch.utils.data import Dataset, DataLoader
 
-PATTERN_DIR = Path("genotype_patterns")
-EMBED_DIR = Path("individual_embeddings")
-GRAPH_DIR = Path("combined_graph")
-PHENOTYPE_FILE = Path("phenoData/pheno_data30C.txt.gz")
+
+PROJECT_DIR = Path(__file__).resolve().parent
+
+PATTERN_DIR = PROJECT_DIR / "genotype_patterns"
+EMBED_DIR = PROJECT_DIR / "individual_embeddings"
+GRAPH_DIR = PROJECT_DIR / "combined_graph"
+
+PHENOTYPE_FILE = PROJECT_DIR / "phenoData/pheno_data_30C.txt.gz"
 
 EMBED_DIM = 384
+
+
+def resolve_phenotype_file(phenotype_file):
+
+    path = Path(phenotype_file).expanduser()
+
+    if not path.is_absolute():
+        path = PROJECT_DIR / path
+
+    path = path.resolve()
+
+    if not path.is_file():
+
+        available = (
+            ", ".join(
+                sorted(
+                    p.name
+                    for p in path.parent.iterdir()
+                    if p.is_file()
+                )
+            )
+            if path.parent.is_dir()
+            else "Folder does not exist."
+        )
+
+        raise FileNotFoundError(
+            f"Phenotype file not found: {path}\n"
+            f"Files in expected folder: {available}"
+        )
+
+    return path
 
 
 def load_arrays(
@@ -23,7 +58,15 @@ def load_arrays(
     if representation not in ("full", "delta"):
         raise ValueError("Use full or delta embeddings")
 
-    order = pd.read_csv("embedding_gene_order.csv")
+    phenotype_file = resolve_phenotype_file(
+        phenotype_file
+    )
+
+    print("Phenotype file:", phenotype_file)
+
+    order = pd.read_csv(
+        PROJECT_DIR / "embedding_gene_order.csv"
+    )
 
     pattern_order = pd.read_csv(
         PATTERN_DIR / "gene_order.csv"
@@ -44,9 +87,8 @@ def load_arrays(
         embed_order,
         graph_order
     ]:
-        assert order[columns].equals(
-            other[columns]
-        )
+
+        assert order[columns].equals(other[columns])
 
     n_genes = len(order)
 
@@ -59,13 +101,14 @@ def load_arrays(
     )
 
     with open(EMBED_DIR / "manifest.json") as f:
+
         manifest = json.load(f)
 
     assert manifest["format"] == "reference_delta_v1"
     assert manifest["embedding_dim"] == EMBED_DIM
 
     reference = np.load(
-        "reference_embeddings.npy",
+        PROJECT_DIR / "reference_embeddings.npy",
         allow_pickle=False
     )
 
@@ -89,29 +132,33 @@ def load_arrays(
     assert len(np.unique(ids)) == len(ids)
 
     assert reference.shape == (
-        n_genes, EMBED_DIM
+        n_genes,
+        EMBED_DIM
     )
 
     assert np.isfinite(reference).all()
 
     assert lookup.shape == (
-        len(ids), n_genes
+        len(ids),
+        n_genes
     )
 
     assert np.issubdtype(
-        lookup.dtype, np.integer
+        lookup.dtype,
+        np.integer
     )
 
     assert uncertainty.shape == lookup.shape
     assert np.isfinite(uncertainty).all()
 
     assert (
-        (uncertainty >= 0) &
-        (uncertainty <= 0.5)
+        (uncertainty >= 0)
+        & (uncertainty <= 0.5)
     ).all()
 
     bank_parts = []
     offsets = []
+
     offset = 0
 
     for g in range(n_genes):
@@ -127,7 +174,11 @@ def load_arrays(
         assert np.isfinite(delta).all()
 
         assert lookup[:, g].min() >= 0
-        assert lookup[:, g].max() < len(delta)
+
+        assert (
+            lookup[:, g].max()
+            < len(delta)
+        )
 
         embedding = (
             delta + reference[g].astype(np.float32)
@@ -165,6 +216,26 @@ def load_arrays(
         phenotype.columns.str.strip()
     )
 
+    phenotype["Number"] = (
+        phenotype["Number"]
+        .astype(str)
+        .str.strip()
+    )
+
+    summary_rows = (
+        phenotype["Number"]
+        == "Individuals with phenotypes:"
+    )
+
+    print(
+        "Summary rows removed:",
+        summary_rows.sum()
+    )
+
+    phenotype = phenotype.loc[
+        ~summary_rows
+    ].copy()
+
     phenotype["Number"] = pd.to_numeric(
         phenotype["Number"],
         errors="raise"
@@ -196,33 +267,50 @@ def load_arrays(
 
     split_ids = {}
 
-    for split in ["train", "val", "test"]:
+    for split in [
+        "train",
+        "val",
+        "test"
+    ]:
 
         arr = np.load(
-            f"{split}_ids.npy",
+            PROJECT_DIR / f"{split}_ids.npy",
             allow_pickle=False
         )
 
         assert arr.ndim == 1
-        assert np.issubdtype(arr.dtype, np.integer)
+
+        assert np.issubdtype(
+            arr.dtype,
+            np.integer
+        )
+
         assert len(np.unique(arr)) == len(arr)
 
-        split_ids[split] = arr.astype(np.int64)
+        split_ids[split] = arr.astype(
+            np.int64
+        )
 
-    assert len(np.intersect1d(
-        split_ids["train"],
-        split_ids["val"]
-    )) == 0
+    assert len(
+        np.intersect1d(
+            split_ids["train"],
+            split_ids["val"]
+        )
+    ) == 0
 
-    assert len(np.intersect1d(
-        split_ids["train"],
-        split_ids["test"]
-    )) == 0
+    assert len(
+        np.intersect1d(
+            split_ids["train"],
+            split_ids["test"]
+        )
+    ) == 0
 
-    assert len(np.intersect1d(
-        split_ids["val"],
-        split_ids["test"]
-    )) == 0
+    assert len(
+        np.intersect1d(
+            split_ids["val"],
+            split_ids["test"]
+        )
+    ) == 0
 
     splits = {}
 
@@ -235,8 +323,8 @@ def load_arrays(
         ).to_numpy(dtype=np.float64)
 
         valid = (
-            (rows >= 0) &
-            np.isfinite(values)
+            (rows >= 0)
+            & np.isfinite(values)
         )
 
         print(
@@ -248,6 +336,7 @@ def load_arrays(
         )
 
         if not valid.any():
+
             raise ValueError(
                 f"No usable individuals in {split}"
             )
@@ -259,10 +348,16 @@ def load_arrays(
 
     train_fitness = splits["train"]["fitness"]
 
-    mean = float(train_fitness.mean())
-    std = float(train_fitness.std(ddof=0))
+    mean = float(
+        train_fitness.mean()
+    )
+
+    std = float(
+        train_fitness.std(ddof=0)
+    )
 
     if not np.isfinite(std) or std <= 0:
+
         raise ValueError(
             "Training fitness has invalid variance"
         )
@@ -311,15 +406,16 @@ def load_arrays(
 
     assert edge_attr.ndim == 2
 
-    assert len(edge_attr) == (
-        edge_index.shape[1]
+    assert (
+        len(edge_attr)
+        == edge_index.shape[1]
     )
 
     assert np.isfinite(edge_attr).all()
 
     assert (
-        (edge_index >= 0) &
-        (edge_index < n_genes)
+        (edge_index >= 0)
+        & (edge_index < n_genes)
     ).all()
 
     assert (
@@ -345,7 +441,10 @@ def load_arrays(
         map(tuple, edge_index.T)
     )
 
-    assert len(edge_pairs) == edge_index.shape[1]
+    assert (
+        len(edge_pairs)
+        == edge_index.shape[1]
+    )
 
     assert all(
         (b, a) in edge_pairs
@@ -362,9 +461,13 @@ def load_arrays(
         len(connected)
     )
 
-    connected_edge_index = remap[edge_index]
+    connected_edge_index = remap[
+        edge_index
+    ]
 
-    assert (connected_edge_index >= 0).all()
+    assert (
+        connected_edge_index >= 0
+    ).all()
 
     graph = {
         "edge_index": edge_index,
@@ -532,9 +635,13 @@ if __name__ == "__main__":
         representation=args.representation
     )
 
-    batch = next(iter(loaders["train"]))
+    batch = next(
+        iter(loaders["train"])
+    )
 
-    print("\n========== DATASET VALIDATION ==========")
+    print(
+        "\n========== DATASET VALIDATION =========="
+    )
 
     for key, value in batch.items():
 
@@ -560,4 +667,4 @@ if __name__ == "__main__":
         stats["fitness_std"]
     )
 
-    print("Dataset ready for training")
+    print("\nDataset ready for training")
