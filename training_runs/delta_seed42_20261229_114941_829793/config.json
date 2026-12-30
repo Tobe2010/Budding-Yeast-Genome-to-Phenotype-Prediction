@@ -1,0 +1,24 @@
+{
+  "epochs": 1,
+  "batch_size": 64,
+  "lr": 0.001,
+  "patience": 15,
+  "seed": 42,
+  "representation": "delta",
+  "hidden_dim": 128,
+  "heads": 4,
+  "dropout": 0.15,
+  "weight_decay": 0.0001,
+  "grad_clip": 1.0,
+  "scheduler_factor": 0.5,
+  "scheduler_patience": 5,
+  "scheduler_min_lr": 1e-06,
+  "device": "cpu",
+  "dataset_stats": {
+    "fitness_mean": -0.07681684704115903,
+    "fitness_std": 0.03365352661864567,
+    "representation": "delta",
+    "num_genes": 58,
+    "embedding_dim": 384
+  }
+}
